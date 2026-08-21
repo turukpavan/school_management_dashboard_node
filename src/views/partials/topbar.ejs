@@ -1,0 +1,48 @@
+
+
+<header class="topbar">
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h5>
+            <%= pageTitle || "Dashboard" %>
+        </h5>
+
+        <span>
+            School Management System
+        </span>
+
+    </div>
+
+
+    <!-- USER PROFILE -->
+
+    <div class="profile">
+
+        <div class="profile-avatar">
+
+            <%= user?.name
+                ? user.name.charAt(0).toUpperCase()
+                : "A"
+            %>
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <strong>
+                <%= user?.name || "Administrator" %>
+            </strong>
+
+            <span>
+                Administrator
+            </span>
+
+        </div>
+
+    </div>
+
+</header>

@@ -1,0 +1,137 @@
+
+
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="bi bi-mortarboard-fill"></i>
+
+        </div>
+
+        <div>
+
+            <h4>EduManage</h4>
+
+            <small>
+                School Management
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <div class="menu-title">
+            Management
+        </div>
+
+
+        <a
+            href="/"
+            class="<%= activePage === 'dashboard' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-grid-1x2-fill"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            href="/schools"
+            class="<%= activePage === 'schools' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-building"></i>
+
+            <span>
+                School
+            </span>
+
+        </a>
+
+
+        <a
+            href="/students"
+            class="<%= activePage === 'students' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-people-fill"></i>
+
+            <span>
+                Students
+            </span>
+
+        </a>
+
+
+        <a
+            href="/classes"
+            class="<%= activePage === 'classes' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-door-open-fill"></i>
+
+            <span>
+                Classes
+            </span>
+
+        </a>
+
+
+        <a
+            href="/teachers"
+            class="<%= activePage === 'teachers' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-person-workspace"></i>
+
+            <span>
+                Teachers
+            </span>
+
+        </a>
+
+
+        <a
+            href="/subjects"
+            class="<%= activePage === 'subjects' ? 'active' : '' %>"
+        >
+
+            <i class="bi bi-book-half"></i>
+
+            <span>
+                Subjects
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="/logout"
+            class="logout"
+        >
+
+            <i class="bi bi-box-arrow-left"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>

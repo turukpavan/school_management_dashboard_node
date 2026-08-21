@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Login - School Management</title>
+
+
+   <link
+        rel="stylesheet"
+        href="/css/login.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <div class="login-card">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="login-header">
+
+            <div class="logo">
+                School Management
+            </div>
+
+            <h1>
+                Admin Login
+            </h1>
+
+            <p>
+                Login to access the admin dashboard.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= FLASH SUCCESS ================= -->
+
+        <% if (messages.success) { %>
+
+            <div class="flash flash-success">
+
+                ✓
+
+                <%= messages.success %>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= FLASH ERROR ================= -->
+
+        <% if (messages.error) { %>
+
+            <div class="flash flash-error">
+
+                !
+
+                <%= messages.error %>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- ================= LOGIN FORM ================= -->
+
+        <form
+            action="/admin/login"
+            method="POST"
+        >
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                Login
+            </button>
+
+
+        </form>
+
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <div class="login-footer">
+            Admin access only
+        </div>
+    </div>
+</body>
+</html>
