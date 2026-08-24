@@ -7,5 +7,6 @@ router.get("/create",authMiddleware,schoolsController.showCreateSchool);
 router.post("/create",authMiddleware,schoolsController.createSchool);
 router.get("/:id/edit",authMiddleware,schoolsController.showEditSchool);
 router.post("/:id/edit",authMiddleware,schoolsController.editSchool);
-router.get("/:id/delete",authMiddleware,schoolsController.deleteSchool)
+router.get("/:id/delete",authMiddleware,schoolsController.deleteSchool);
+
 module.exports = router
