@@ -1,10 +1,6 @@
 const { Class, School } = require("../models");
 
 
-/* ================================================= */
-/* GET ALL CLASSES */
-/* ================================================= */
-
 const getAllClasses = async () => {
 
     return await Class.findAll({
@@ -26,10 +22,6 @@ const getAllClasses = async () => {
 };
 
 
-/* ================================================= */
-/* GET CLASS BY ID */
-/* ================================================= */
-
 const getClassById = async (classId) => {
 
     return await Class.findByPk(classId, {
@@ -46,10 +38,6 @@ const getClassById = async (classId) => {
 
 };
 
-
-/* ================================================= */
-/* CREATE CLASS */
-/* ================================================= */
 
 const createClass = async (data) => {
 
@@ -79,10 +67,6 @@ const createClass = async (data) => {
 
 };
 
-
-/* ================================================= */
-/* UPDATE CLASS */
-/* ================================================= */
 
 const updateClass = async (classId, data) => {
 
@@ -115,10 +99,6 @@ const updateClass = async (classId, data) => {
 };
 
 
-/* ================================================= */
-/* DELETE CLASS */
-/* ================================================= */
-
 const deleteClass = async (classId) => {
 
     const classData = await Class.findByPk(classId);
@@ -136,11 +116,9 @@ const deleteClass = async (classId) => {
 
 
 module.exports = {
-
     getAllClasses,
     getClassById,
     createClass,
     updateClass,
     deleteClass
-
 };

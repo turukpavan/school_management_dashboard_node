@@ -1,4 +1,6 @@
-const homeService = require("../services/home.service")
+const homeService = require("../services/home.service");
+
+
 const showHome = async (req, res) => {
     try {
         const admin = await homeService.getAdminById(req.user.adminId)
@@ -8,15 +10,12 @@ const showHome = async (req, res) => {
         return res.render("home", {
             user: admin
         });
-    } catch (error) {
-       
+    } catch (error) {       
         console.error(error);
-
         req.flash(
             "error",
             "Something went wrong. Please login again."
         );
-
         return res.redirect("/login");
     }
 };

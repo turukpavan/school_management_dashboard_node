@@ -1,0 +1,1377 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+
+.main {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+
+.content {
+    padding: 30px;
+}
+
+
+/* ================================================= */
+/* PAGE HEADER */
+/* ================================================= */
+
+.page-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+
+.page-header h2 {
+
+    margin: 0;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+}
+
+
+.page-header p {
+
+    margin: 6px 0 0;
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+
+/* ================================================= */
+/* FORM CARD */
+/* ================================================= */
+
+.form-card {
+
+    max-width: 900px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+}
+
+
+.form-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+.form-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #ede9fe;
+
+    color: #7c3aed;
+
+    font-size: 21px;
+
+}
+
+
+.form-card-header h5 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+
+.form-card-header p {
+
+    margin: 4px 0 0;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+}
+
+
+.form-card form {
+
+    padding: 25px;
+
+}
+
+
+/* ================================================= */
+/* LABEL */
+/* ================================================= */
+
+.form-label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.form-label span {
+
+    color: #dc2626;
+
+}
+/* ================================================= */
+/* BACK BUTTON */
+/* ================================================= */
+
+.back-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    background: white;
+
+    border: 1px solid #d1d5db;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+
+    white-space: nowrap;
+}
+
+
+.back-btn:hover {
+
+    background: #f8fafc;
+
+    color: #2563eb;
+
+    border-color: #2563eb;
+
+    transform: translateY(-1px);
+}
+
+
+.back-btn i {
+
+    font-size: 14px;
+}
+
+/* ================================================= */
+/* INPUT */
+/* ================================================= */
+
+.input-wrapper {
+
+    position: relative;
+
+}
+
+
+.input-wrapper i {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #9ca3af;
+
+    font-size: 16px;
+
+    z-index: 2;
+
+}
+
+
+.input-wrapper .form-control {
+
+    height: 44px;
+
+    padding-left: 40px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    color: #1f2937;
+
+    box-shadow: none;
+
+    background: white;
+
+}
+
+
+.input-wrapper .form-control:focus {
+
+    border-color: #7c3aed;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(124, 58, 237, 0.1);
+
+}
+
+
+/* ================================================= */
+/* FORM ACTIONS */
+/* ================================================= */
+
+.form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+
+}
+
+
+.cancel-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    background: white;
+
+    border: 1px solid #d1d5db;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.save-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #7c3aed;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.save-btn:hover {
+
+    background: #6d28d9;
+
+}
+
+
+/* ================================================= */
+/* ASSIGNMENT CARD */
+/* ================================================= */
+
+.assignment-card {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+}
+
+
+.assignment-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 22px 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+.assignment-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.assignment-list-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #f3e8ff;
+
+    color: #7c3aed;
+
+    font-size: 20px;
+
+}
+
+
+.assignment-title h5 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+
+.assignment-title p {
+
+    margin: 4px 0 0;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+}
+
+
+.assignment-count {
+
+    min-width: 45px;
+
+    height: 34px;
+
+    padding: 0 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    border-radius: 20px;
+
+    background: #f3e8ff;
+
+    color: #7c3aed;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.assignment-count span {
+
+    font-weight: 500;
+
+}
+
+
+/* ================================================= */
+/* TABLE */
+/* ================================================= */
+
+.assignment-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.assignment-table {
+
+    width: 100%;
+
+    min-width: 800px;
+
+    border-collapse: collapse;
+
+}
+
+
+.assignment-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.assignment-table th {
+
+    padding: 14px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    color: #6b7280;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+
+}
+
+
+.assignment-table td {
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+}
+
+
+.assignment-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+/* ================================================= */
+/* NUMBER */
+/* ================================================= */
+
+.assignment-number {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #f3f4f6;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+/* ================================================= */
+/* TEACHER */
+/* ================================================= */
+
+.assignment-teacher {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.assignment-avatar {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ede9fe;
+
+    color: #7c3aed;
+
+}
+
+
+.assignment-teacher strong {
+
+    display: block;
+
+    color: #1f2937;
+
+    font-size: 13px;
+
+}
+
+
+.assignment-teacher small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #9ca3af;
+
+    font-size: 10px;
+
+}
+
+
+/* ================================================= */
+/* SCHOOL */
+/* ================================================= */
+
+.school-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #4b5563;
+
+}
+
+
+.school-info i {
+
+    color: #9ca3af;
+
+}
+
+
+/* ================================================= */
+/* SUBJECT BADGE */
+/* ================================================= */
+
+.subject-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    background: #f3e8ff;
+
+    color: #7c3aed;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* ================================================= */
+/* DATE */
+/* ================================================= */
+
+.assignment-date {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #6b7280;
+
+    white-space: nowrap;
+
+}
+
+
+/* ================================================= */
+/* EMPTY */
+/* ================================================= */
+
+.assignment-empty {
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+}
+
+
+.empty-assignment-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    font-size: 26px;
+
+}
+
+
+.assignment-empty h6 {
+
+    margin: 0 0 7px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.assignment-empty p {
+
+    margin: 0;
+
+    color: #9ca3af;
+
+    font-size: 13px;
+
+}
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+
+@media (max-width: 900px) {
+
+    .main {
+        margin-left: 80px;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    /* Assignment header */
+
+    .assignment-card-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .assignment-title {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .assignment-title h5 {
+        white-space: normal;
+    }
+
+    .assignment-header-right {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .assignment-search {
+        flex: 1;
+        max-width: 320px;
+    }
+
+}
+
+
+/* ================================================= */
+/* MOBILE */
+/* ================================================= */
+
+@media (max-width: 600px) {
+
+    .content {
+        padding: 20px 15px;
+    }
+
+
+    /* PAGE HEADER */
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+
+    /* FORM */
+
+    .form-card {
+        width: 100%;
+    }
+
+
+    .form-card-header {
+        padding: 20px;
+    }
+
+
+    .form-card form {
+        padding: 20px;
+    }
+
+
+    /* ================================================= */
+    /* ASSIGNMENT HEADER */
+    /* ================================================= */
+
+    .assignment-card-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 20px;
+    }
+
+
+    /* TITLE MUST STAY VISIBLE */
+
+    .assignment-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        width: 100%;
+
+        /* Important */
+        min-width: 0;
+        flex-shrink: 0;
+    }
+
+
+    .assignment-list-icon {
+        width: 42px;
+        height: 42px;
+
+        min-width: 42px;
+        flex-shrink: 0;
+    }
+
+
+    .assignment-title > div:last-child {
+        min-width: 0;
+    }
+
+
+    .assignment-title h5 {
+        display: block;
+
+        margin: 0;
+
+        font-size: 16px;
+        font-weight: 700;
+
+        /* Don't let it disappear */
+        white-space: normal;
+        overflow: visible;
+    }
+
+
+    .assignment-title p {
+        display: block;
+
+        margin: 4px 0 0;
+
+        font-size: 11px;
+        color: #6b7280;
+    }
+
+
+    /* ================================================= */
+    /* SEARCH + COUNT */
+    /* ================================================= */
+
+    .assignment-header-right {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 10px;
+    }
+
+
+    .assignment-search {
+        width: 100%;
+        max-width: none;
+    }
+
+
+    .assignment-count {
+        align-self: flex-start;
+    }
+
+
+    /* ================================================= */
+    /* TABLE */
+    /* ================================================= */
+
+    .assignment-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+
+    .assignment-table {
+        min-width: 800px;
+    }
+
+
+    /* ================================================= */
+    /* FORM BUTTONS */
+    /* ================================================= */
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+
+}
+
+/* ================================================= */
+/* ACTION BUTTONS */
+/* ================================================= */
+
+.action-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+/* ================================================= */
+/* ACTION BUTTON */
+/* ================================================= */
+
+.action-btn {
+
+    width: 32px;
+
+    height: 32px;
+
+    border: 1px solid #e5e7eb;
+
+    background: white;
+
+    border-radius: 7px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #6b7280;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+
+}
+
+
+/* ================================================= */
+/* ACTION ICON */
+/* ================================================= */
+
+.action-btn i {
+
+    font-size: 14px;
+
+}
+
+
+/* ================================================= */
+/* EDIT BUTTON */
+/* ================================================= */
+
+.action-btn.edit-btn:hover {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-color: #bfdbfe;
+
+}
+
+
+/* ================================================= */
+/* DELETE BUTTON */
+/* ================================================= */
+
+.action-btn.delete-btn:hover {
+
+    background: #fef2f2;
+
+    color: #dc2626;
+
+    border-color: #fecaca;
+
+}
+/* ================================================= */
+/* ASSIGNMENT HEADER RIGHT */
+/* ================================================= */
+
+.assignment-header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+}
+
+
+/* ================================================= */
+/* SEARCH BOX */
+/* ================================================= */
+
+.assignment-search {
+
+    position: relative;
+
+    width: 260px;
+
+    height: 40px;
+
+}
+
+
+/* ================================================= */
+/* SEARCH ICON */
+/* ================================================= */
+
+.assignment-search > i {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #9ca3af;
+
+    font-size: 14px;
+
+    pointer-events: none;
+
+}
+
+
+/* ================================================= */
+/* SEARCH INPUT */
+/* ================================================= */
+
+.assignment-search input {
+
+    width: 100%;
+
+    height: 40px;
+
+    padding: 0 38px 0 38px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: white;
+
+    color: #1f2937;
+
+    font-size: 12px;
+
+    transition: 0.2s;
+
+}
+
+
+.assignment-search input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+.assignment-search input:focus {
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.1);
+
+}
+
+
+/* ================================================= */
+/* CLEAR SEARCH BUTTON */
+/* ================================================= */
+
+.clear-search-btn {
+
+    position: absolute;
+
+    right: 7px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 27px;
+
+    height: 27px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: #9ca3af;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.clear-search-btn:hover {
+
+    background: #f3f4f6;
+
+    color: #374151;
+
+}
+
+
+.clear-search-btn i {
+
+    font-size: 15px;
+
+}
+
+
+/* ================================================= */
+/* NO SEARCH RESULTS */
+/* ================================================= */
+
+.no-search-results {
+
+    min-height: 260px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+}
+
+
+.no-search-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    font-size: 23px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.no-search-results h5 {
+
+    margin: 0;
+
+    color: #374151;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+}
+
+
+.no-search-results p {
+
+    margin: 6px 0 0;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+}
+
+
+/* ================================================= */
+/* RESPONSIVE SEARCH */
+/* ================================================= */
+
+@media (max-width: 900px) {
+
+    .assignment-header-right {
+
+        width: 100%;
+
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .assignment-search {
+
+        width: 100%;
+
+        max-width: 320px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .assignment-header-right {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 10px;
+
+    }
+
+
+    .assignment-search {
+
+        width: 100%;
+
+        max-width: none;
+
+    }
+
+
+    .assignment-count {
+
+        align-self: flex-start;
+
+    }
+
+}

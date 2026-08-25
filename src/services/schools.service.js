@@ -1,5 +1,6 @@
 const { School } = require("../models");
 
+
 const getAllSchools = async () => {
 
     const schools = await School.findAll({
@@ -8,6 +9,7 @@ const getAllSchools = async () => {
 
     return schools;
 };
+
 
 const createSchool = async (data) => {
     const { name, address, email, phone } = data;
@@ -21,10 +23,12 @@ const createSchool = async (data) => {
     return school;
 };
 
+
 const getSchoolById = async (id) => {
     const school = await School.findByPk(id);
     return school;
 };
+
 
 const editSchool = async (id, data) => {
 
@@ -41,6 +45,7 @@ const editSchool = async (id, data) => {
     return school;
 };
 
+
 const deleteSchool = async (id) => {
     const school = await School.findByPk(id);
     if (!school) {
@@ -49,7 +54,6 @@ const deleteSchool = async (id) => {
     await school.destroy();
     return true;
 };
-
 
 
 module.exports = {

@@ -13,11 +13,19 @@ module.exports = (sequelize, DataTypes) => {
                 foreignKey: 'school_id',
                 as: 'school'
             });
-            Class.hasMany(models.Teacher, {
-                foreignKey: "class_id",
-                as: "teachers"
-            });
 
+            Class.belongsToMany(models.Teacher, {
+                through: models.TeacherClass,
+                foreignKey: 'class_id',
+                otherKey: 'teacher_id',
+                as: 'teachers'
+            });
+            Class.belongsToMany(models.Subject, {
+                through: models.ClassSubject,
+                foreignKey: "class_id",
+                otherKey: "subject_id",
+                as: "subjects"
+            });
         }
     }
 

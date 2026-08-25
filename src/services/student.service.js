@@ -1,5 +1,6 @@
 const { Student, School } = require("../models");
 
+
 const getAllStudent = async () => {
     const students = await Student.findAll({
         include: {
@@ -11,11 +12,13 @@ const getAllStudent = async () => {
     return students;
 };
 
+
 const createStudent = async (data) => {
    const {first_name, last_name, school_id, email,phone } = data;
    const student = Student.create({first_name, last_name, school_id, email, phone});
     return student;
 };
+
 
 const updateStudent = async (studentId, data) => {
     const student = await Student.findByPk(studentId);
@@ -42,8 +45,6 @@ const updateStudent = async (studentId, data) => {
 };
 
 
-
-
 const deleteStudent = async (studentId) => {
     const student = await Student.findByPk(studentId);
     if (!student) {
@@ -52,7 +53,6 @@ const deleteStudent = async (studentId) => {
     await student.destroy();
     return true;
 };
-
 
 
 module.exports = {

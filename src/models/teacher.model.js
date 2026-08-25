@@ -13,11 +13,11 @@ module.exports = (sequelize, DataTypes) => {
                 foreignKey: "school_id",
                 as: "school"
             });
-
-            // Teacher belongs to Class
-            Teacher.belongsTo(models.Class, {
-                foreignKey: "class_id",
-                as: "class"
+            Teacher.belongsToMany(models.Subject, {
+                through: models.TeacherSubject,
+                foreignKey: "teacher_id",
+                otherKey: "subject_id",
+                as: "subjects"
             });
 
         }
@@ -34,11 +34,6 @@ module.exports = (sequelize, DataTypes) => {
             },
 
             school_id: {
-                type: DataTypes.INTEGER,
-                allowNull: false
-            },
-
-            class_id: {
                 type: DataTypes.INTEGER,
                 allowNull: false
             },

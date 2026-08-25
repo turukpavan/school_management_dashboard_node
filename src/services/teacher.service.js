@@ -1,9 +1,5 @@
-const { Teacher, School, Class } = require("../models");
+const { Teacher, School } = require("../models");
 
-
-/* ================================================= */
-/* GET ALL TEACHERS */
-/* ================================================= */
 
 const getAllTeachers = async () => {
 
@@ -14,12 +10,6 @@ const getAllTeachers = async () => {
             {
                 model: School,
                 as: "school",
-                attributes: ["id", "name"]
-            },
-
-            {
-                model: Class,
-                as: "class",
                 attributes: ["id", "name"]
             }
 
@@ -32,10 +22,6 @@ const getAllTeachers = async () => {
 };
 
 
-/* ================================================= */
-/* GET TEACHER BY ID */
-/* ================================================= */
-
 const getTeacherById = async (id) => {
 
     return await Teacher.findByPk(id, {
@@ -46,12 +32,6 @@ const getTeacherById = async (id) => {
                 model: School,
                 as: "school",
                 attributes: ["id", "name"]
-            },
-
-            {
-                model: Class,
-                as: "class",
-                attributes: ["id", "name"]
             }
 
         ]
@@ -61,10 +41,6 @@ const getTeacherById = async (id) => {
 };
 
 
-/* ================================================= */
-/* CREATE TEACHER */
-/* ================================================= */
-
 const createTeacher = async (data) => {
 
     const {
@@ -72,7 +48,6 @@ const createTeacher = async (data) => {
         email,
         address,
         phone,
-        class_id,
         school_id
     } = data;
 
@@ -83,17 +58,12 @@ const createTeacher = async (data) => {
         email,
         address,
         phone,
-        class_id,
         school_id
 
     });
 
 };
 
-
-/* ================================================= */
-/* UPDATE TEACHER */
-/* ================================================= */
 
 const updateTeacher = async (id, data) => {
 
@@ -115,14 +85,8 @@ const updateTeacher = async (id, data) => {
 };
 
 
-/* ================================================= */
-/* DELETE TEACHER */
-/* ================================================= */
-
 const deleteTeacher = async (id) => {
-
     const teacher = await Teacher.findByPk(id);
-
 
     if (!teacher) {
 
@@ -140,11 +104,9 @@ const deleteTeacher = async (id) => {
 
 
 module.exports = {
-
     getAllTeachers,
     getTeacherById,
     createTeacher,
     updateTeacher,
     deleteTeacher
-
 };

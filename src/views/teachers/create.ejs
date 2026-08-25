@@ -42,7 +42,8 @@
 
 
 <%- include("../partials/topbar", {
-    pageTitle: "Create Teacher"
+    pageTitle: "Create Teacher",
+    user: user
 }) %>
 
 
@@ -86,7 +87,7 @@
         </h5>
 
         <p>
-            Enter teacher details and assign a school and class.
+            Enter teacher details and assign a school.
         </p>
 
     </div>
@@ -259,55 +260,6 @@
 
             <% }) %>
 
-        </select>
-
-    </div>
-
-</div>
-
-
-
-<!-- CLASS -->
-
-<div class="mb-4">
-
-    <label class="form-label">
-
-        Class
-        <span>*</span>
-
-    </label>
-
-
-    <div class="input-wrapper">
-
-        <i class="bi bi-diagram-3"></i>
-
-
-        <select
-            name="class_id"
-            id="class_id"
-            class="form-control"
-            required
-        >
-
-            <option value="">
-                Select Class
-            </option>
-
-
-            <% classes.forEach(classItem => { %>
-
-                <option
-                    value="<%= classItem.id %>"
-                    data-school="<%= classItem.school_id %>"
-                >
-
-                    <%= classItem.name %>
-
-                </option>
-
-            <% }) %>
 
         </select>
 
@@ -359,55 +311,6 @@
 </section>
 
 </main>
-
-
-
-<script>
-
-const schoolSelect =
-    document.getElementById("school_id");
-
-const classSelect =
-    document.getElementById("class_id");
-
-
-schoolSelect.addEventListener(
-    "change",
-    function () {
-
-        const schoolId = this.value;
-
-
-        const options =
-            classSelect.querySelectorAll(
-                "option[data-school]"
-            );
-
-
-        classSelect.value = "";
-
-
-        options.forEach(option => {
-
-            if (
-                !schoolId ||
-                option.dataset.school === schoolId
-            ) {
-
-                option.style.display = "";
-
-            } else {
-
-                option.style.display = "none";
-
-            }
-
-        });
-
-    }
-);
-
-</script>
 
 
 </body>

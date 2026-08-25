@@ -14,13 +14,23 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: "school_id",
         as: "school"
       });
+      Subject.belongsToMany(models.Teacher, {
+        through: models.TeacherSubject,
+        foreignKey: "subject_id",
+        otherKey: "teacher_id",
+        as: "teachers"
 
+      });
+      Subject.belongsToMany(models.Class, {
+        through: models.ClassSubject,
+        foreignKey: "subject_id",
+        otherKey: "class_id",
+        as: "classes"
+      });
     }
-
   }
 
   Subject.init({
-
     id: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -31,7 +41,6 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.INTEGER,
       allowNull: false
     },
-
     name: {
       type: DataTypes.STRING,
       allowNull: false,

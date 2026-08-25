@@ -34,6 +34,7 @@ const login = async (email,password) => {
     return accessToken;
 };
 
+
 module.exports = {
     login
 };

@@ -2,77 +2,21 @@ const express = require("express");
 
 const router = express.Router();
 
-const classController =
-    require("../controllers/class.controller.js");
+const authenticate = require("../middlewares/auth.middleware.js");
+const validate = require('../middlewares/validate.middleware.js')
+const classController = require("../controllers/class.controller.js");
+const {createClassSchema, updateClassSchema } = require('../validations/cast.validation.js')
 
-const authenticate =
-    require("../middlewares/auth.middleware.js");
+// =====================================================
+// CLASS ROUTES
+// =====================================================
 
-
-/* ================================================= */
-/* READ */
-/* ================================================= */
-
-router.get(
-    "/",
-    authenticate,
-    classController.showClasses
-);
-
-
-/* ================================================= */
-/* CREATE PAGE */
-/* ================================================= */
-
-router.get(
-    "/create",
-    authenticate,
-    classController.showCreateClass
-);
-
-
-/* ================================================= */
-/* CREATE */
-/* ================================================= */
-
-router.post(
-    "/create",
-    authenticate,
-    classController.createClass
-);
-
-
-/* ================================================= */
-/* EDIT PAGE */
-/* ================================================= */
-
-router.get(
-    "/:id/edit",
-    authenticate,
-    classController.showEditClass
-);
-
-
-/* ================================================= */
-/* UPDATE */
-/* ================================================= */
-
-router.post(
-    "/:id/update",
-    authenticate,
-    classController.updateClass
-);
-
-
-/* ================================================= */
-/* DELETE */
-/* ================================================= */
-
-router.get(
-    "/:id/delete",
-    authenticate,
-    classController.deleteClass
-);
+router.get("/", authenticate, classController.showClasses);
+router.get("/create", authenticate, classController.showCreateClass);
+router.post("/create", authenticate, validate(createClassSchema), classController.createClass);
+router.get("/:id/edit", authenticate, classController.showEditClass);
+router.post("/:id/update", authenticate,validate(updateClassSchema), classController.updateClass);
+router.get("/:id/delete", authenticate, classController.deleteClass);
 
 
 module.exports = router;

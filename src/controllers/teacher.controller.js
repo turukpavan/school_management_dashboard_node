@@ -1,12 +1,7 @@
 const teacherService = require("../services/teacher.service.js");
 const schoolService = require("../services/schools.service.js");
-const classService = require("../services/class.service.js");
 const homeService = require("../services/home.service.js");
 
-
-/* ================================================= */
-/* SHOW ALL TEACHERS */
-/* ================================================= */
 
 const showTeachers = async (req, res) => {
 
@@ -36,7 +31,8 @@ const showTeachers = async (req, res) => {
         return res.render("teachers/index", {
 
             user: admin,
-            teachers
+            teachers,
+            activePage: "teachers"
 
         });
 
@@ -56,10 +52,6 @@ const showTeachers = async (req, res) => {
 
 };
 
-
-/* ================================================= */
-/* SHOW CREATE PAGE */
-/* ================================================= */
 
 const showCreateTeacher = async (req, res) => {
 
@@ -86,15 +78,11 @@ const showCreateTeacher = async (req, res) => {
             await schoolService.getAllSchools();
 
 
-        const classes =
-            await classService.getAllClasses();
-
-
         return res.render("teachers/create", {
 
             user: admin,
             schools,
-            classes
+            activePage: "teachers"
 
         });
 
@@ -114,10 +102,6 @@ const showCreateTeacher = async (req, res) => {
 
 };
 
-
-/* ================================================= */
-/* CREATE TEACHER */
-/* ================================================= */
 
 const createTeacher = async (req, res) => {
 
@@ -155,10 +139,6 @@ const createTeacher = async (req, res) => {
 
 };
 
-
-/* ================================================= */
-/* SHOW EDIT PAGE */
-/* ================================================= */
 
 const showEditTeacher = async (req, res) => {
 
@@ -203,16 +183,12 @@ const showEditTeacher = async (req, res) => {
             await schoolService.getAllSchools();
 
 
-        const classes =
-            await classService.getAllClasses();
-
-
         return res.render("teachers/edit", {
 
             user: admin,
             teacher,
             schools,
-            classes
+            activePage: "teachers"
 
         });
 
@@ -233,10 +209,6 @@ const showEditTeacher = async (req, res) => {
 };
 
 
-/* ================================================= */
-/* UPDATE TEACHER */
-/* ================================================= */
-
 const updateTeacher = async (req, res) => {
 
     try {
@@ -249,7 +221,6 @@ const updateTeacher = async (req, res) => {
             email,
             address,
             phone,
-            class_id,
             school_id
         } = req.body;
 
@@ -263,7 +234,6 @@ const updateTeacher = async (req, res) => {
                 email,
                 address,
                 phone,
-                class_id,
                 school_id
             }
 
@@ -297,10 +267,6 @@ const updateTeacher = async (req, res) => {
 
 };
 
-
-/* ================================================= */
-/* DELETE TEACHER */
-/* ================================================= */
 
 const deleteTeacher = async (req, res) => {
 
@@ -341,12 +307,10 @@ const deleteTeacher = async (req, res) => {
 
 
 module.exports = {
-
     showTeachers,
     showCreateTeacher,
     createTeacher,
     showEditTeacher,
     updateTeacher,
     deleteTeacher
-
 };

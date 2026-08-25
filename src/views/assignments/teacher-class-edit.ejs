@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Teacher-Class Assignment - EduManage</title>
+
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/topbar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/teacher-class.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<%- include("../partials/sidebar", {
+    activePage: "teacher-class"
+}) %>
+
+
+<main class="main">
+
+
+    <%- include("../partials/topbar", {
+        pageTitle: "Edit Teacher-Class Assignment",
+        user: user
+    }) %>
+
+
+    <section class="content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h2>
+                    Edit Teacher-Class Assignment
+                </h2>
+
+                <p>
+                    Update the teacher assigned to the class.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/assignments/teacher-class"
+                class="back-btn"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Assignments
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FORM CARD -->
+
+        <div class="form-card">
+
+
+            <div class="form-card-header">
+
+                <div class="form-icon">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h5>
+                        Edit Assignment
+                    </h5>
+
+                    <p>
+                        Change the school, teacher or class.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                action="/assignments/teacher-class/<%= assignment.id %>/edit"
+                method="POST"
+            >
+
+
+                <!-- SCHOOL -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="schoolId"
+                        class="form-label"
+                    >
+
+                        School
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-building"></i>
+
+
+                        <select
+                            id="schoolId"
+                            name="schoolId"
+                            class="form-control"
+                            required
+                            onchange="changeSchool(this)"
+                        >
+
+                            <option value="">
+                                Select School
+                            </option>
+
+
+                            <% schools.forEach((school) => { %>
+
+                                <option
+                                    value="<%= school.id %>"
+                                    <%= String(selectedSchoolId) === String(school.id)
+                                        ? "selected"
+                                        : "" %>
+                                >
+
+                                    <%= school.name %>
+
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TEACHER -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="teacherId"
+                        class="form-label"
+                    >
+
+                        Teacher
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-person-workspace"></i>
+
+
+                        <select
+                            id="teacherId"
+                            name="teacherId"
+                            class="form-control"
+                            required
+                            <%= !selectedSchoolId ? "disabled" : "" %>
+                        >
+
+                            <option value="">
+
+                                <%= selectedSchoolId
+                                    ? "Select Teacher"
+                                    : "Select School First"
+                                %>
+
+                            </option>
+
+
+                            <% teachers.forEach((teacher) => { %>
+
+                                <option
+                                    value="<%= teacher.id %>"
+                                    <%= String(assignment.teacher_id) === String(teacher.id)
+                                        ? "selected"
+                                        : "" %>
+                                >
+
+                                    <%= teacher.name %>
+
+                                </option>
+
+                            <% }) %>
+
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CLASS -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="classId"
+                        class="form-label"
+                    >
+
+                        Class
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-door-open"></i>
+
+
+                        <select
+                            id="classId"
+                            name="classId"
+                            class="form-control"
+                            required
+                            <%= !selectedSchoolId ? "disabled" : "" %>
+                        >
+
+                            <option value="">
+
+                                <%= selectedSchoolId
+                                    ? "Select Class"
+                                    : "Select School First"
+                                %>
+
+                            </option>
+
+
+                            <% classes.forEach((classItem) => { %>
+
+                                <option
+                                    value="<%= classItem.id %>"
+                                    <%= String(assignment.class_id) === String(classItem.id)
+                                        ? "selected"
+                                        : "" %>
+                                >
+
+                                    <%= classItem.name %>
+
+                                </option>
+
+                            <% }) %>
+
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+
+                    <a
+                        href="/assignments/teacher-class"
+                        class="cancel-btn"
+                    >
+
+                        <i class="bi bi-x-lg"></i>
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+
+                        <i class="bi bi-check-lg"></i>
+
+                        Update Assignment
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+function changeSchool(select) {
+
+    const schoolId = select.value;
+
+
+    if (!schoolId) {
+
+        window.location.href =
+            "/assignments/teacher-class/<%= assignment.id %>/edit";
+
+        return;
+
+    }
+
+
+    window.location.href =
+        `/assignments/teacher-class/<%= assignment.id %>/edit?schoolId=${schoolId}`;
+
+}
+
+</script>
+
+
+</body>
+
+</html>

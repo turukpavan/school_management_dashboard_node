@@ -1,10 +1,6 @@
 const { Subject, School } = require("../models");
 
 
-/* ================================================= */
-/* GET ALL SUBJECTS */
-/* ================================================= */
-
 const getAllSubjects = async () => {
 
     return await Subject.findAll({
@@ -24,10 +20,6 @@ const getAllSubjects = async () => {
 };
 
 
-/* ================================================= */
-/* GET SUBJECT BY ID */
-/* ================================================= */
-
 const getSubjectById = async (id) => {
 
     return await Subject.findByPk(id, {
@@ -44,10 +36,6 @@ const getSubjectById = async (id) => {
 
 };
 
-
-/* ================================================= */
-/* CREATE SUBJECT */
-/* ================================================= */
 
 const createSubject = async (data) => {
 
@@ -66,10 +54,6 @@ const createSubject = async (data) => {
 
 };
 
-
-/* ================================================= */
-/* UPDATE SUBJECT */
-/* ================================================= */
 
 const updateSubject = async (id, data) => {
 
@@ -96,10 +80,6 @@ const updateSubject = async (id, data) => {
 };
 
 
-/* ================================================= */
-/* DELETE SUBJECT */
-/* ================================================= */
-
 const deleteSubject = async (id) => {
 
     const subject = await Subject.findByPk(id);
@@ -121,11 +101,9 @@ const deleteSubject = async (id) => {
 
 
 module.exports = {
-
     getAllSubjects,
     getSubjectById,
     createSubject,
     updateSubject,
     deleteSubject
-
 };

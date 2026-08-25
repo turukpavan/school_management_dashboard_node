@@ -1,0 +1,1345 @@
+/* ================================================= */
+/* RESET */
+/* ================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================================================= */
+/* BODY */
+/* ================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: #f5f7fb;
+
+    color: #1f2937;
+}
+
+
+/* ================================================= */
+/* MAIN */
+/* ================================================= */
+
+.main {
+    margin-left: 260px;
+
+    min-height: 100vh;
+}
+
+
+/* ================================================= */
+/* CONTENT */
+/* ================================================= */
+
+.content {
+    padding: 30px;
+}
+
+
+/* ================================================= */
+/* PAGE HEADER */
+/* ================================================= */
+
+.page-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+
+.page-header h2 {
+    margin: 0;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+.page-header p {
+    margin: 6px 0 0;
+
+    color: #6b7280;
+
+    font-size: 13px;
+}
+
+
+/* ================================================= */
+/* BACK BUTTON */
+/* ================================================= */
+
+.back-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    background: white;
+
+    border: 1px solid #d1d5db;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.back-btn:hover {
+    background: #f8fafc;
+
+    color: #2563eb;
+
+    border-color: #2563eb;
+}
+
+
+/* ================================================= */
+/* FORM CARD */
+/* ================================================= */
+
+.form-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    max-width: 900px;
+
+    margin-bottom: 30px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+
+/* ================================================= */
+/* FORM HEADER */
+/* ================================================= */
+
+.form-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.form-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 21px;
+}
+
+
+.form-card-header h5 {
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+
+.form-card-header p {
+    margin: 4px 0 0;
+
+    color: #6b7280;
+
+    font-size: 12px;
+}
+
+
+/* ================================================= */
+/* FORM BODY */
+/* ================================================= */
+
+.form-card form {
+    padding: 25px;
+}
+
+
+/* ================================================= */
+/* LABEL */
+/* ================================================= */
+
+.form-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.form-label span {
+    color: #dc2626;
+}
+
+
+/* ================================================= */
+/* INPUT WRAPPER */
+/* ================================================= */
+
+.input-wrapper {
+    position: relative;
+}
+
+
+.input-wrapper i {
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #9ca3af;
+
+    font-size: 16px;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* ================================================= */
+/* SELECT */
+/* ================================================= */
+
+.input-wrapper .form-control {
+
+    height: 44px;
+
+    padding-left: 40px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    color: #1f2937;
+
+    box-shadow: none;
+
+    background: white;
+}
+
+
+.input-wrapper .form-control:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+.input-wrapper select.form-control {
+
+    cursor: pointer;
+}
+
+
+.input-wrapper .form-control:disabled {
+
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    cursor: not-allowed;
+}
+
+
+/* ================================================= */
+/* FORM ACTIONS */
+/* ================================================= */
+
+.form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* ================================================= */
+/* CANCEL / CLEAR BUTTON */
+/* ================================================= */
+
+.cancel-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    background: white;
+
+    border: 1px solid #d1d5db;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.cancel-btn:hover {
+
+    background: #f8fafc;
+
+    color: #111827;
+
+    border-color: #9ca3af;
+}
+
+
+/* ================================================= */
+/* SAVE BUTTON */
+/* ================================================= */
+
+.save-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.save-btn:hover {
+
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
+}
+
+
+.save-btn:disabled {
+
+    background: #93c5fd;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ================================================= */
+/* ASSIGNMENT CONTAINER */
+/* ================================================= */
+
+.assignment-container {
+
+    width: 100%;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+
+/* ================================================= */
+/* ASSIGNMENT HEADER */
+/* ================================================= */
+
+.assignment-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.assignment-header h5 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+
+.assignment-header p {
+
+    margin: 5px 0 0;
+
+    font-size: 12px;
+
+    color: #6b7280;
+}
+
+
+/* ================================================= */
+/* ASSIGNMENT COUNT */
+/* ================================================= */
+
+.assignment-count {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    border-radius: 20px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.assignment-count i {
+
+    font-size: 15px;
+}
+
+
+/* ================================================= */
+/* TABLE WRAPPER */
+/* ================================================= */
+
+.table-responsive {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* ================================================= */
+/* TABLE */
+/* ================================================= */
+
+.assignment-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 800px;
+}
+
+
+.assignment-table thead {
+
+    background: #f8fafc;
+}
+
+
+.assignment-table th {
+
+    padding: 14px 18px;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.4px;
+
+    color: #6b7280;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    white-space: nowrap;
+}
+
+
+.assignment-table td {
+
+    padding: 15px 18px;
+
+    font-size: 13px;
+
+    color: #374151;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    vertical-align: middle;
+}
+
+
+.assignment-table tbody tr {
+
+    transition: 0.2s;
+}
+
+
+.assignment-table tbody tr:hover {
+
+    background: #f8fafc;
+}
+
+
+.assignment-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+/* ================================================= */
+/* NUMBER BADGE */
+/* ================================================= */
+
+.number-badge {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #f3f4f6;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* ================================================= */
+/* INFO CELL */
+/* ================================================= */
+
+.info-cell {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.info-cell strong {
+
+    color: #1f2937;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ================================================= */
+/* INFO ICON */
+/* ================================================= */
+
+.info-icon {
+
+    width: 36px;
+
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    flex-shrink: 0;
+}
+
+
+/* SCHOOL ICON */
+
+.school-icon {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+
+/* CLASS ICON */
+
+.class-icon {
+
+    background: #f5f3ff;
+
+    color: #7c3aed;
+}
+
+
+/* SUBJECT ICON */
+
+.subject-icon {
+
+    background: #ecfdf5;
+
+    color: #059669;
+}
+
+
+/* ================================================= */
+/* DATE */
+/* ================================================= */
+
+.date-text {
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+
+/* ================================================= */
+/* DELETE BUTTON */
+/* ================================================= */
+
+.delete-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    background: #fef2f2;
+
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+
+    white-space: nowrap;
+}
+
+
+.delete-btn:hover {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    border-color: #fca5a5;
+}
+
+
+.delete-btn i {
+
+    font-size: 13px;
+}
+
+
+/* ================================================= */
+/* EMPTY STATE */
+/* ================================================= */
+
+.empty-state {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 60px 25px;
+}
+
+
+.empty-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    font-size: 27px;
+
+    margin-bottom: 18px;
+}
+
+
+.empty-state h5 {
+
+    margin: 0;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #374151;
+}
+
+
+.empty-state p {
+
+    margin: 7px 0 5px;
+
+    font-size: 13px;
+
+    color: #6b7280;
+}
+
+
+.empty-state span {
+
+    font-size: 12px;
+
+    color: #9ca3af;
+}
+
+
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+
+@media (max-width: 900px) {
+
+    .main {
+
+        margin-left: 80px;
+    }
+
+    .content {
+
+        padding: 25px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .content {
+
+        padding: 20px 15px;
+    }
+
+
+    .page-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+
+    .page-header h2 {
+
+        font-size: 21px;
+    }
+
+
+    .back-btn {
+
+        width: 100%;
+    }
+
+
+    .form-card {
+
+        width: 100%;
+    }
+
+
+    .form-card form {
+
+        padding: 20px;
+    }
+
+
+    .form-card-header {
+
+        padding: 20px;
+    }
+
+
+    .form-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+
+    .cancel-btn,
+    .save-btn {
+
+        width: 100%;
+    }
+
+
+    .assignment-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 20px;
+    }
+
+
+    .assignment-count {
+
+        align-self: flex-start;
+    }
+
+
+    .assignment-table th,
+    .assignment-table td {
+
+        padding: 12px 14px;
+    }
+
+}
+/* ================================================= */
+/* ACTION BUTTONS */
+/* ================================================= */
+
+.action-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+/* ================================================= */
+/* ACTION BUTTON */
+/* ================================================= */
+
+.action-btn {
+
+    width: 32px;
+
+    height: 32px;
+
+    border: 1px solid #e5e7eb;
+
+    background: white;
+
+    border-radius: 7px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #6b7280;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+
+}
+
+
+/* ================================================= */
+/* ICON */
+/* ================================================= */
+
+.action-btn i {
+
+    font-size: 14px;
+
+}
+
+
+/* ================================================= */
+/* EDIT BUTTON */
+/* ================================================= */
+
+.action-btn.edit-btn:hover {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-color: #bfdbfe;
+
+}
+
+
+/* ================================================= */
+/* DELETE BUTTON */
+/* ================================================= */
+
+.action-btn.delete-btn:hover {
+
+    background: #fef2f2;
+
+    color: #dc2626;
+
+    border-color: #fecaca;
+
+}
+/* ================================================= */
+/* ASSIGNMENT HEADER RIGHT */
+/* ================================================= */
+
+.assignment-header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+}
+
+
+
+/* ================================================= */
+/* ASSIGNMENT SEARCH */
+/* ================================================= */
+
+.assignment-search {
+
+    position: relative;
+
+    width: 250px;
+
+    height: 38px;
+
+}
+
+
+.assignment-search > i {
+
+    position: absolute;
+
+    left: 12px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #9ca3af;
+
+    font-size: 14px;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+
+.assignment-search input {
+
+    width: 100%;
+
+    height: 100%;
+
+    padding: 0 38px 0 36px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: white;
+
+    color: #1f2937;
+
+    font-size: 12px;
+
+    transition: 0.2s;
+
+}
+
+
+.assignment-search input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+.assignment-search input:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+
+}
+
+
+
+/* ================================================= */
+/* CLEAR SEARCH BUTTON */
+/* ================================================= */
+
+.clear-search-btn {
+
+    position: absolute;
+
+    right: 8px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 24px;
+
+    height: 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: #9ca3af;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: 0.2s;
+
+}
+
+
+.assignment-search:focus-within
+.clear-search-btn {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+}
+
+
+.clear-search-btn:hover {
+
+    background: #f3f4f6;
+
+    color: #374151;
+
+}
+
+
+.clear-search-btn i {
+
+    font-size: 14px;
+
+}
+
+
+
+/* ================================================= */
+/* NO SEARCH RESULTS */
+/* ================================================= */
+
+.no-search-results {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 55px 25px;
+
+}
+
+
+.no-search-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    font-size: 24px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.no-search-results h5 {
+
+    margin: 0;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+}
+
+
+.no-search-results p {
+
+    margin: 7px 0 0;
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+}
+
+
+
+/* ================================================= */
+/* SEARCH ROW TRANSITION */
+/* ================================================= */
+
+.assignment-table tbody tr {
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+
+}
+
+
+
+/* ================================================= */
+/* RESPONSIVE SEARCH */
+/* ================================================= */
+
+@media (max-width: 900px) {
+
+    .assignment-header-right {
+
+        width: 100%;
+
+        justify-content: space-between;
+
+    }
+
+
+    .assignment-search {
+
+        flex: 1;
+
+        max-width: 300px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .assignment-header-right {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+
+        gap: 10px;
+
+    }
+
+
+    .assignment-search {
+
+        width: 100%;
+
+        max-width: none;
+
+    }
+
+
+    .assignment-count {
+
+        align-self: flex-start;
+
+    }
+
+}

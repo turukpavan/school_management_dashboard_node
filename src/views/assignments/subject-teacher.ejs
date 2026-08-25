@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Assign Subject to Teacher - EduManage</title>
+
+
+    <!-- ================================================= -->
+    <!-- BOOTSTRAP -->
+    <!-- ================================================= -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- BOOTSTRAP ICONS -->
+    <!-- ================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- COMMON CSS -->
+    <!-- ================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="/css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/topbar.css"
+    >
+
+
+    <!-- ================================================= -->
+    <!-- PAGE CSS -->
+    <!-- ================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="/css/subject-teacher.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- SIDEBAR -->
+<!-- ================================================= -->
+
+<%- include("../partials/sidebar", {
+    activePage: "subject-teacher"
+}) %>
+
+
+
+<!-- ================================================= -->
+<!-- MAIN -->
+<!-- ================================================= -->
+
+<main class="main">
+
+
+    <!-- ================================================= -->
+    <!-- TOPBAR -->
+    <!-- ================================================= -->
+
+    <%- include("../partials/topbar", {
+        pageTitle: "Assign Subject to Teacher",
+        user: user
+    }) %>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTENT -->
+    <!-- ================================================= -->
+
+    <section class="content">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h2>
+                    Assign Subject to Teacher
+                </h2>
+
+                <p>
+                    Assign subjects to teachers within their school.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/teachers"
+                class="back-btn"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Teachers
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- FORM CARD -->
+        <!-- ================================================= -->
+
+        <div class="form-card">
+
+
+            <!-- FORM HEADER -->
+
+            <div class="form-card-header">
+
+                <div class="form-icon">
+
+                    <i class="bi bi-bookmark-check-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h5>
+                        Subject Assignment
+                    </h5>
+
+                    <p>
+                        Select a school, teacher and subject.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- FORM -->
+            <!-- ================================================= -->
+
+            <form
+                action="/assignments/subject-teacher"
+                method="POST"
+            >
+
+
+                <!-- ================================================= -->
+                <!-- SCHOOL -->
+                <!-- ================================================= -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="schoolId"
+                        class="form-label"
+                    >
+
+                        School
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-building"></i>
+
+
+                        <select
+                            id="schoolId"
+                            name="schoolId"
+                            class="form-control"
+                            required
+                            onchange="changeSchool(this)"
+                        >
+
+                            <option value="">
+                                Select School
+                            </option>
+
+
+                            <% schools.forEach((school) => { %>
+
+                                <option
+                                    value="<%= school.id %>"
+                                    <%= String(selectedSchoolId) === String(school.id)
+                                        ? "selected"
+                                        : "" %>
+                                >
+
+                                    <%= school.name %>
+
+                                </option>
+
+                            <% }) %>
+
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- TEACHER -->
+                <!-- ================================================= -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="teacherId"
+                        class="form-label"
+                    >
+
+                        Teacher
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-person-workspace"></i>
+
+
+                        <select
+                            id="teacherId"
+                            name="teacherId"
+                            class="form-control"
+                            required
+                            <%= !selectedSchoolId
+                                ? "disabled"
+                                : "" %>
+                        >
+
+                            <option value="">
+
+                                <%= selectedSchoolId
+                                    ? "Select Teacher"
+                                    : "Select School First"
+                                %>
+
+                            </option>
+
+
+                            <% teachers.forEach((teacher) => { %>
+
+                                <option value="<%= teacher.id %>">
+
+                                    <%= teacher.name %>
+
+                                </option>
+
+                            <% }) %>
+
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- SUBJECT -->
+                <!-- ================================================= -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="subjectId"
+                        class="form-label"
+                    >
+
+                        Subject
+
+                        <span>*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-book"></i>
+
+
+                        <select
+                            id="subjectId"
+                            name="subjectId"
+                            class="form-control"
+                            required
+                            <%= !selectedSchoolId
+                                ? "disabled"
+                                : "" %>
+                        >
+
+                            <option value="">
+
+                                <%= selectedSchoolId
+                                    ? "Select Subject"
+                                    : "Select School First"
+                                %>
+
+                            </option>
+
+
+                            <% subjects.forEach((subject) => { %>
+
+                                <option value="<%= subject.id %>">
+
+                                    <%= subject.name %>
+
+                                </option>
+
+                            <% }) %>
+
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- FORM ACTIONS -->
+                <!-- ================================================= -->
+
+                <div class="form-actions">
+
+
+                    <a
+                        href="/teachers"
+                        class="cancel-btn"
+                    >
+
+                        <i class="bi bi-x-lg"></i>
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                        <%= !selectedSchoolId
+                            ? "disabled"
+                            : "" %>
+                    >
+
+                        <i class="bi bi-bookmark-check"></i>
+
+                        Assign Subject
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ALL ASSIGNMENTS -->
+        <!-- ================================================= -->
+
+        <div class="assignment-card">
+
+
+            <!-- ================================================= -->
+            <!-- ASSIGNMENT HEADER -->
+            <!-- ================================================= -->
+
+            <div class="assignment-card-header">
+
+
+                <!-- TITLE -->
+
+                <div class="assignment-title">
+
+                    <div class="assignment-list-icon">
+
+                        <i class="bi bi-list-check"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>
+                            All Subject Assignments
+                        </h5>
+
+                        <p>
+                            View all subjects assigned to teachers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- SEARCH + COUNT -->
+                <!-- ================================================= -->
+
+                <div class="assignment-header-right">
+
+
+                    <!-- SEARCH -->
+
+                    <% if (assignments.length > 0) { %>
+
+                        <div class="assignment-search">
+
+                            <i class="bi bi-search"></i>
+
+
+                            <input
+                                type="text"
+                                id="assignmentSearch"
+                                placeholder="Search assignments..."
+                                autocomplete="off"
+                            >
+
+
+                            <button
+                                type="button"
+                                id="clearSearch"
+                                class="clear-search-btn"
+                                title="Clear search"
+                            >
+
+                                <i class="bi bi-x"></i>
+
+                            </button>
+
+                        </div>
+
+                    <% } %>
+
+
+
+                    <!-- COUNT -->
+
+                    <div class="assignment-count">
+
+                        <i class="bi bi-link-45deg"></i>
+
+
+                        <span id="assignmentCount">
+
+                            <%= assignments.length %>
+
+                        </span>
+
+
+                        <span>
+
+                            Assignment<%= assignments.length !== 1
+                                ? "s"
+                                : "" %>
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ASSIGNMENT CONTENT -->
+            <!-- ================================================= -->
+
+            <% if (assignments.length > 0) { %>
+
+
+                <!-- ================================================= -->
+                <!-- TABLE -->
+                <!-- ================================================= -->
+
+                <div class="assignment-table-wrapper">
+
+
+                    <table class="assignment-table">
+
+
+                        <!-- TABLE HEAD -->
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Teacher
+                                </th>
+
+                                <th>
+                                    School
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Assigned On
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <!-- TABLE BODY -->
+
+                        <tbody id="assignmentTableBody">
+
+
+                            <% assignments.forEach((assignment, index) => { %>
+
+
+                                <tr>
+
+
+                                    <!-- ================================================= -->
+                                    <!-- NUMBER -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <span class="assignment-number">
+
+                                            <%= index + 1 %>
+
+                                        </span>
+
+                                    </td>
+
+
+
+                                    <!-- ================================================= -->
+                                    <!-- TEACHER -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <div class="assignment-teacher">
+
+
+                                            <div class="assignment-avatar">
+
+                                                <i class="bi bi-person-fill"></i>
+
+                                            </div>
+
+
+                                            <div>
+
+                                                <strong>
+
+                                                    <%= assignment.teacher
+                                                        ? assignment.teacher.name
+                                                        : "N/A"
+                                                    %>
+
+                                                </strong>
+
+
+                                                <% if (assignment.teacher) { %>
+
+                                                    <small>
+
+                                                        TCH<%= String(
+                                                            assignment.teacher.id
+                                                        ).padStart(3, "0") %>
+
+                                                    </small>
+
+                                                <% } %>
+
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </td>
+
+
+
+                                    <!-- ================================================= -->
+                                    <!-- SCHOOL -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <div class="school-info">
+
+                                            <i class="bi bi-building"></i>
+
+
+                                            <span>
+
+                                                <%= assignment.teacher &&
+                                                    assignment.teacher.school
+                                                    ? assignment.teacher.school.name
+                                                    : "N/A"
+                                                %>
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+
+                                    <!-- ================================================= -->
+                                    <!-- SUBJECT -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <span class="subject-badge">
+
+                                            <i class="bi bi-book"></i>
+
+
+                                            <%= assignment.subject
+                                                ? assignment.subject.name
+                                                : "N/A"
+                                            %>
+
+                                        </span>
+
+                                    </td>
+
+
+
+                                    <!-- ================================================= -->
+                                    <!-- DATE -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <span class="assignment-date">
+
+                                            <i class="bi bi-calendar3"></i>
+
+
+                                            <%= assignment.createdAt
+                                                ? new Date(
+                                                    assignment.createdAt
+                                                ).toLocaleDateString("en-IN")
+                                                : "N/A"
+                                            %>
+
+                                        </span>
+
+                                    </td>
+
+
+
+                                    <!-- ================================================= -->
+                                    <!-- ACTIONS -->
+                                    <!-- ================================================= -->
+
+                                    <td>
+
+                                        <div class="action-buttons">
+
+
+                                            <!-- EDIT -->
+
+                                            <a
+                                                href="/assignments/subject-teacher/<%= assignment.id %>/edit"
+                                                class="action-btn edit-btn"
+                                                title="Edit Assignment"
+                                            >
+
+                                                <i class="bi bi-pencil"></i>
+
+                                            </a>
+
+
+
+                                            <!-- DELETE -->
+
+                                            <a
+                                                href="/assignments/subject-teacher/<%= assignment.id %>/delete"
+                                                class="action-btn delete-btn"
+                                                title="Delete Assignment"
+                                                onclick="return confirm('Are you sure you want to remove this subject assignment?')"
+                                            >
+
+                                                <i class="bi bi-trash"></i>
+
+                                            </a>
+
+
+                                        </div>
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            <% }) %>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- NO SEARCH RESULTS -->
+                <!-- ================================================= -->
+
+                <div
+                    id="noSearchResults"
+                    class="no-search-results"
+                    style="display: none;"
+                >
+
+                    <div class="no-search-icon">
+
+                        <i class="bi bi-search"></i>
+
+                    </div>
+
+
+                    <h5>
+                        No Assignments Found
+                    </h5>
+
+
+                    <p>
+                        No assignment matches your search.
+                    </p>
+
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <!-- ================================================= -->
+                <!-- EMPTY STATE -->
+                <!-- ================================================= -->
+
+                <div class="assignment-empty">
+
+                    <div class="empty-assignment-icon">
+
+                        <i class="bi bi-bookmark-x"></i>
+
+                    </div>
+
+
+                    <h6>
+                        No Assignments Found
+                    </h6>
+
+
+                    <p>
+                        No subjects have been assigned to teachers yet.
+                    </p>
+
+                </div>
+
+
+            <% } %>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+
+    /* ================================================= */
+    /* SCHOOL CHANGE */
+    /* ================================================= */
+
+    function changeSchool(select) {
+
+        const schoolId = select.value;
+
+
+        if (!schoolId) {
+
+            window.location.href =
+                "/assignments/subject-teacher";
+
+            return;
+
+        }
+
+
+        window.location.href =
+            `/assignments/subject-teacher?schoolId=${schoolId}`;
+
+    }
+
+
+
+    /* ================================================= */
+    /* SEARCH ELEMENTS */
+    /* ================================================= */
+
+    const searchInput =
+        document.getElementById("assignmentSearch");
+
+
+    const clearSearch =
+        document.getElementById("clearSearch");
+
+
+    const tableBody =
+        document.getElementById("assignmentTableBody");
+
+
+    const noSearchResults =
+        document.getElementById("noSearchResults");
+
+
+    const assignmentCount =
+        document.getElementById("assignmentCount");
+
+
+
+    /* ================================================= */
+    /* SEARCH */
+    /* ================================================= */
+
+    if (searchInput && tableBody) {
+
+
+        searchInput.addEventListener(
+            "input",
+            function () {
+
+
+                const searchValue =
+                    this.value
+                        .trim()
+                        .toLowerCase();
+
+
+                const rows =
+                    tableBody.querySelectorAll("tr");
+
+
+                let visibleRows = 0;
+
+
+
+                /* ========================================= */
+                /* FILTER ROWS */
+                /* ========================================= */
+
+                rows.forEach(row => {
+
+
+                    const rowText =
+                        row.innerText.toLowerCase();
+
+
+                    if (
+                        rowText.includes(searchValue)
+                    ) {
+
+                        row.style.display = "";
+
+                        visibleRows++;
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+
+
+                /* ========================================= */
+                /* UPDATE COUNT */
+                /* ========================================= */
+
+                if (assignmentCount) {
+
+                    assignmentCount.textContent =
+                        visibleRows;
+
+                }
+
+
+
+                /* ========================================= */
+                /* NO RESULTS */
+                /* ========================================= */
+
+                if (noSearchResults) {
+
+                    noSearchResults.style.display =
+                        visibleRows === 0
+                            ? "flex"
+                            : "none";
+
+                }
+
+
+            }
+        );
+
+
+
+        /* ================================================= */
+        /* CLEAR SEARCH */
+        /* ================================================= */
+
+        if (clearSearch) {
+
+
+            clearSearch.addEventListener(
+                "click",
+                function () {
+
+
+                    searchInput.value = "";
+
+
+                    searchInput.dispatchEvent(
+                        new Event("input")
+                    );
+
+
+                    searchInput.focus();
+
+
+                }
+            );
+
+        }
+
+
+    }
+
+</script>
+</body>
+
+</html>

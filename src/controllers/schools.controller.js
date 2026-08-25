@@ -1,8 +1,8 @@
 const homeService = require("../services/home.service");
 const schoolService = require("../services/schools.service");
 
-const showSchool = async (req, res) => {
 
+const showSchool = async (req, res) => {
     try {
         const admin = await homeService.getAdminById(
             req.user.adminId
@@ -11,58 +11,45 @@ const showSchool = async (req, res) => {
             req.flash("error", "Please login again.");
             return res.redirect("/login");
         }
-
         const schools = await schoolService.getAllSchools();
-
         return res.render("schools/index", {
             user: admin,
             schools
         });
-
     } catch (error) {
-
         console.error(error);
-
         req.flash(
             "error",
             error.message
         );
-
         return res.redirect("/");
-
     }
 };
 
+
 const showCreateSchool = async (req, res) => {
-
     try {
-
         const admin = await homeService.getAdminById(
             req.user.adminId
         );
-
         if (!admin) {
             req.flash("error", "Please login again.");
             return res.redirect("/login");
         }
-
         return res.render("schools/create", {
             user: admin
         });
 
     } catch (error) {
-
         console.error(error);
-
         req.flash(
             "error",
             error.message
         );
-
         return res.redirect("/schools");
-
     }
 };
+
 
 const createSchool = async (req, res) => {
     try {
@@ -75,6 +62,7 @@ const createSchool = async (req, res) => {
         return res.redirect("/schools/create");
     }
 };
+
 
 const showEditSchool = async (req,res) => {
    try {
@@ -104,7 +92,8 @@ const showEditSchool = async (req,res) => {
         return res.redirect("/schools");
 
     }
-}
+};
+
 
 const editSchool = async (req, res) => {
   try {
@@ -118,7 +107,8 @@ const editSchool = async (req, res) => {
         req.flash("error", error.message);
         return res.redirect(`/schools/${req.params.id}/edit`);
     }
-}
+};
+
 
 const deleteSchool = async (req, res) => {
     try {
@@ -129,7 +119,8 @@ const deleteSchool = async (req, res) => {
         req.flash("error",error.message);
         return res.redirect("/schools");
     }
-}
+};
+
 
 module.exports = {
     showSchool,

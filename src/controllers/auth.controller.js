@@ -5,6 +5,7 @@ const showLogin = (req, res) => {
     res.render("auth/login");
 };
 
+
 const login = async (req, res) => {
     const { email, password} = req.body;
     try {
@@ -29,6 +30,7 @@ const login = async (req, res) => {
     }
 
 };
+
 
 module.exports = {
     showLogin,
