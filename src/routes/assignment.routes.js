@@ -3,8 +3,9 @@ const validate = require('../middlewares/validate.middleware')
 const teacherClassController = require('../controllers/teacherClass.controller');
 const subjectTeacherController = require('../controllers/subjectTeacher.controller');
 const subjectClassController = require('../controllers/subjectClass.controller');
-const {createsubjectClassSchema, updatesubjectClassSchema} = require('../validations/subjectClass.validation')
-
+const {createsubjectClassSchema, updatesubjectClassSchema} = require('../validations/subjectClass.validation');
+const {createTeacherClassSchema, updateTeacherClassSchema} = require('../validations/teacherClass.validation')
+const {createTeacherSubjectSchema, updateTeacherSubjectSchema} = require('../validations/teacherSubject.validation');
 const router = require('express').Router();
 
 
@@ -13,9 +14,9 @@ const router = require('express').Router();
 // =====================================================
 
 router.get("/teacher-class", authMiddleware, teacherClassController.showTeacherClassAssignment);
-router.post("/teacher-class", authMiddleware, teacherClassController.assignTeacherToClass);
+router.post("/teacher-class", authMiddleware, validate(createTeacherClassSchema), teacherClassController.assignTeacherToClass);
 router.get("/teacher-class/:id/edit", authMiddleware, teacherClassController.showEdit);
-router.post("/teacher-class/:id/edit", authMiddleware, teacherClassController.update);
+router.post("/teacher-class/:id/edit", authMiddleware, validate(updateTeacherClassSchema), teacherClassController.update);
 router.get("/teacher-class/:id/delete", authMiddleware, teacherClassController.deleteTeacherClassAssignment);
 
 
@@ -24,9 +25,9 @@ router.get("/teacher-class/:id/delete", authMiddleware, teacherClassController.d
 // =====================================================
 
 router.get("/subject-teacher", authMiddleware, subjectTeacherController.showSubjectAssignment);
-router.post("/subject-teacher", authMiddleware, subjectTeacherController.assignSubjectToTeacher);
+router.post("/subject-teacher", authMiddleware, validate(createTeacherSubjectSchema), subjectTeacherController.assignSubjectToTeacher);
 router.get("/subject-teacher/:id/edit", authMiddleware, subjectTeacherController.showEdit);
-router.post("/subject-teacher/:id/edit", authMiddleware, subjectTeacherController.update);
+router.post("/subject-teacher/:id/edit", authMiddleware, validate(updateTeacherSubjectSchema), subjectTeacherController.update);
 router.get("/subject-teacher/:id/delete", authMiddleware, subjectTeacherController.deleteSubjectTeacherAssignment);
 
 
